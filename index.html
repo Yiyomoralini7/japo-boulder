@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Japo Bulder — Escalada Boulder · Punta Arenas</title>
+<base href="./"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/styles.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<header class="nav" role="banner">
+  <a href="#inicio" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Logo Japo Bulder"/>
+    <div class="nav-logo-txt">
+      <b>Japo Bulder</b>
+      <small>Punta Arenas</small>
+    </div>
+  </a>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#reservar">Reservar</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#reservar" class="nav-cta">Reservar →</a></li>
+    </ul>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Menú móvil -->
+<nav class="nav-mobile" id="nav-mobile" aria-label="Menú móvil">
+  <a href="#inicio"   onclick="cerrarMenu()">Inicio</a>
+  <a href="#galeria"  onclick="cerrarMenu()">Galería</a>
+  <a href="#reservar" onclick="cerrarMenu()">Reservar</a>
+  <a href="#nosotros" onclick="cerrarMenu()">Nosotros</a>
+  <a href="#contacto" onclick="cerrarMenu()">Contacto</a>
+  <a href="#reservar" class="cta" onclick="cerrarMenu()">→ Reservar Sesión</a>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="inicio" class="hero">
+  <div class="hero-bg">
+    <img src="assets/images/espacio.jpg" alt=""/>
+  </div>
+
+  <div class="hero-body">
+    <p class="hero-eyebrow">Punta Arenas <span>·</span> Magallanes <span>·</span> 53°S</p>
+    <h1 class="hero-h1">
+      <span class="wh">JAPO</span>
+      <span class="or">BULDER</span>
+    </h1>
+    <p class="hero-tagline">Escalada <span>·</span> Boulder <span>·</span> Comunidad</p>
+    <div class="hero-btns">
+      <a href="#reservar" class="btn btn-or">Reservar Sesión</a>
+      <a href="#nosotros" class="btn btn-ghost">Conocer Más</a>
+    </div>
+  </div>
+
+  <!-- miniatura esquina inferior derecha (igual al original) -->
+  <div class="hero-thumb">
+    <img src="assets/images/muro.jpg" alt="Vista del muro"/>
+  </div>
+
+  <div class="hero-scroll">DESLIZA</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     GALERÍA 3 COLUMNAS
+══════════════════════════════════════════ -->
+<section id="galeria" class="gallery" aria-label="Galería">
+
+  <article class="g-card">
+    <div class="g-card-img"><img src="assets/images/climbing.jpg" alt="El Muro — Escaladora"/></div>
+    <div class="g-overlay"></div>
+    <h2 class="g-label">El Muro</h2>
+  </article>
+
+  <article class="g-card">
+    <div class="g-card-img"><img src="assets/images/espacio.jpg" alt="Climbing — espacio interior"/></div>
+    <div class="g-overlay"></div>
+    <h2 class="g-label">Climbing</h2>
+  </article>
+
+  <article class="g-card">
+    <div class="g-card-img"><img src="assets/images/kids.jpg" alt="Kids — niña escalando"/></div>
+    <div class="g-overlay"></div>
+    <h2 class="g-label">Kids</h2>
+  </article>
+
+</section>
+
+<!-- ══════════════════════════════════════════
+     NOSOTROS
+══════════════════════════════════════════ -->
+<section id="nosotros" class="nosotros">
+  <div class="wrap">
+    <div class="nosotros-grid">
+
+      <div class="nos-img-wrap">
+        <div class="nos-img">
+          <img src="assets/images/evento.jpg" alt="Comunidad Japo Bulder"/>
+        </div>
+        <div class="nos-badge">
+          <div class="nos-badge-n">53°S</div>
+          <div class="nos-badge-l">Fin del Mundo</div>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow">Conexión Magallanes</p>
+        <h2 class="section-title">Somos más que<br>un gimnasio</h2>
+        <p class="body-txt">Japo Bulder nace en Punta Arenas con una misión clara: crear un espacio donde la escalada sea accesible para <strong>todos</strong>. Desde niños dando sus primeros pasos hasta escaladores avanzados buscando el proyecto perfecto.</p>
+        <p class="body-txt">Ubicados en el corazón de la Patagonia chilena, somos más que un gimnasio — somos una <strong>comunidad</strong> que comparte la pasión por el movimiento vertical y la conexión con el territorio más extremo del continente.</p>
+
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-n">40+</div><div class="stat-l">Rutas Activas</div></div>
+          <div class="stat"><div class="stat-n">V0–V10</div><div class="stat-l">Rango de Grados</div></div>
+          <div class="stat"><div class="stat-n">TODAS</div><div class="stat-l">Las Edades</div></div>
+          <div class="stat"><div class="stat-n">2024</div><div class="stat-l">Fundado</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FEATURES
+══════════════════════════════════════════ -->
+<section class="features">
+  <div class="feat-wrap">
+
+    <div class="feat-top">
+      <div class="f-blk f-blk-or"><div class="f-num">53°S</div><div class="f-lbl">Fin del Mundo</div></div>
+      <div class="f-blk f-blk-dk"><div class="f-num">TODAS</div><div class="f-lbl">Las Edades</div></div>
+      <div class="f-blk f-blk-dk"><div class="f-num">2024</div><div class="f-lbl">Fundado</div></div>
+    </div>
+
+    <div class="feat-gallery">
+      <div class="feat-gi"><img src="assets/images/muro.jpg" alt="El muro Japo Bulder"/></div>
+      <div class="feat-gi"><img src="assets/images/comunidad.jpg" alt="Sección kids"/></div>
+      <div class="feat-gi"><img src="assets/images/equipo.jpg" alt="Equipo Japo"/></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RESERVAS
+══════════════════════════════════════════ -->
+<section id="reservar" class="reservas">
+  <div class="res-wrap">
+    <p class="res-eyebrow">Basecamp</p>
+    <h2 class="res-title">Reserva Tu Sesión</h2>
+    <p class="res-sub">Elige tu día, sesión y completa el pago. Tu lugar en el muro queda asegurado.</p>
+
+    <div class="cal">
+
+      <!-- PASO 1: Día -->
+      <div class="cal-step"><span class="step-num">1</span> Selecciona Día</div>
+      <div class="days" id="days"></div>
+      <div class="sep"></div>
+
+      <!-- PASO 2: Sesión -->
+      <div class="cal-step"><span class="step-num">2</span> Selecciona Sesión</div>
+      <div class="sessions" id="sessions">
+
+        <div class="session-card" data-slot="09:00–10:00" data-precio="5000">
+          <div class="session-time">09:00 – 10:00</div>
+          <div class="session-label">Sesión Mañana</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="10:00–11:00" data-precio="5000">
+          <div class="session-time">10:00 – 11:00</div>
+          <div class="session-label">Sesión Mañana</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="11:00–12:00" data-precio="5000">
+          <div class="session-time">11:00 – 12:00</div>
+          <div class="session-label">Sesión Mañana</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="14:00–15:00" data-precio="5000">
+          <div class="session-time">14:00 – 15:00</div>
+          <div class="session-label">Sesión Tarde</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="16:00–17:00" data-precio="5000">
+          <div class="session-time">16:00 – 17:00</div>
+          <div class="session-label">Sesión Tarde</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="18:00–19:00" data-precio="5000">
+          <div class="session-time">18:00 – 19:00</div>
+          <div class="session-label">Sesión Noche</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="19:00–20:00" data-precio="5000">
+          <div class="session-time">19:00 – 20:00</div>
+          <div class="session-label">Sesión Noche</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+        <div class="session-card" data-slot="20:00–21:00" data-precio="5000">
+          <div class="session-time">20:00 – 21:00</div>
+          <div class="session-label">Sesión Noche</div>
+          <div class="session-price">$5.000</div>
+          <div class="session-spots"><span class="dot"></span> Disponible</div>
+        </div>
+
+      </div>
+      <div class="sep"></div>
+
+      <!-- PASO 3: Datos cliente -->
+      <div class="cal-step"><span class="step-num">3</span> Tus Datos</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nombre completo</label>
+          <input class="form-input" type="text" id="inp-nombre" placeholder="Ej: María González"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Teléfono / WhatsApp</label>
+          <input class="form-input" type="tel" id="inp-tel" placeholder="+56 9 XXXX XXXX"/>
+        </div>
+      </div>
+      <div class="sep"></div>
+
+      <!-- Resumen -->
+      <div id="resumen" class="resumen hidden">
+        <div class="resumen-titulo">Resumen de tu reserva</div>
+        <div class="resumen-body">
+          <div class="resumen-row"><span>Día</span><strong id="r-dia">—</strong></div>
+          <div class="resumen-row"><span>Sesión</span><strong id="r-slot">—</strong></div>
+          <div class="resumen-row"><span>Nombre</span><strong id="r-nombre">—</strong></div>
+          <div class="resumen-row total"><span>Total</span><strong id="r-precio">$5.000</strong></div>
+        </div>
+      </div>
+
+      <div class="cal-cta">
+        <button id="confirmar" class="btn btn-or">Ver Opciones de Pago →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MODAL DE PAGO
+══════════════════════════════════════════ -->
+<div id="modal-pago" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" id="modal-cerrar">✕</button>
+
+    <div class="modal-header">
+      <div class="modal-icon">🧗</div>
+      <div>
+        <div class="modal-title">Completa tu Pago</div>
+        <div class="modal-sub" id="modal-sub">—</div>
+      </div>
+    </div>
+
+    <div class="modal-total-box">
+      <span>Total a pagar</span>
+      <strong id="modal-total">$5.000</strong>
+    </div>
+
+    <!-- Tabs de pago -->
+    <div class="pay-tabs">
+      <button class="pay-tab on" data-tab="transferencia">Transferencia</button>
+      <button class="pay-tab" data-tab="webpay">WebPay</button>
+      <button class="pay-tab" data-tab="whatsapp">WhatsApp</button>
+    </div>
+
+    <!-- Tab 1: Transferencia bancaria -->
+    <div class="pay-content" id="tab-transferencia">
+      <p class="pay-instruccion">Realiza la transferencia a la siguiente cuenta y envía el comprobante por WhatsApp para confirmar tu reserva:</p>
+      <div class="bank-cards">
+        <div class="bank-row"><span class="bank-lbl">Titular</span><strong>Joaquín Alonso Moreno Muñoz</strong></div>
+        <div class="bank-row"><span class="bank-lbl">RUT</span><strong>19.662.906-8</strong></div>
+        <div class="bank-row"><span class="bank-lbl">Banco</span><strong>BCI / MACH Bank</strong></div>
+        <div class="bank-row"><span class="bank-lbl">Tipo de cuenta</span><strong>Cuenta Corriente</strong></div>
+        <div class="bank-row"><span class="bank-lbl">N° Cuenta</span><strong>000046386122</strong></div>
+        <div class="bank-row"><span class="bank-lbl">Correo</span><strong>jam.munoz@outlook.com</strong></div>
+      </div>
+      <div class="copy-tip">
+        <span>💡 Tip:</span> Al transferir, escribe tu nombre y horario en el comentario
+      </div>
+      <a id="wa-comprobante" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.535a.75.75 0 0 0 .908.908l5.683-1.475A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.524-5.21-1.434l-.374-.22-3.376.876.893-3.263-.242-.388A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Enviar comprobante por WhatsApp
+      </a>
+    </div>
+
+    <!-- Tab 2: WebPay FUNCIONAL -->
+    <div class="pay-content hidden" id="tab-webpay">
+      <p class="pay-instruccion">Paga con tarjeta de débito, crédito o RedCompra de forma segura a través de WebPay Plus:</p>
+
+      <div class="webpay-box">
+        <div class="webpay-logo">
+          <svg viewBox="0 0 120 40" width="120" height="40" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="40" rx="6" fill="#E8001C"/>
+            <text x="12" y="26" font-family="Arial" font-weight="bold" font-size="14" fill="white">Web</text>
+            <text x="46" y="26" font-family="Arial" font-weight="bold" font-size="14" fill="#FFD700">pay</text>
+            <text x="78" y="26" font-family="Arial" font-weight="bold" font-size="11" fill="white">PLUS</text>
+          </svg>
+          <span class="webpay-secure">🔒 Pago 100% seguro · Transbank SSL</span>
+        </div>
+        <div class="webpay-cards">
+          <span class="card-badge visa">VISA</span>
+          <span class="card-badge master">MC</span>
+          <span class="card-badge redcompra">RedCompra</span>
+        </div>
+      </div>
+
+      <!-- Monto a pagar destacado -->
+      <div class="webpay-monto-box">
+        <span>Monto a pagar</span>
+        <strong id="wp-monto-display">$5.000</strong>
+      </div>
+
+      <!-- Botón pagar con WebPay -->
+      <button id="btn-pagar-webpay" class="btn-webpay-pagar">
+        <svg viewBox="0 0 120 40" width="80" height="26" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="40" rx="4" fill="#fff"/>
+          <text x="8" y="26" font-family="Arial" font-weight="bold" font-size="14" fill="#E8001C">Web</text>
+          <text x="42" y="26" font-family="Arial" font-weight="bold" font-size="14" fill="#002D62">pay</text>
+          <text x="74" y="26" font-family="Arial" font-weight="bold" font-size="10" fill="#002D62">PLUS</text>
+        </svg>
+        Pagar con WebPay
+      </button>
+
+      <!-- Estado del proceso WebPay -->
+      <div id="webpay-estado" class="webpay-estado hidden"></div>
+
+      <p class="pay-nota pay-nota--center">
+        🔒 Serás redirigido al portal seguro de Transbank para completar el pago
+      </p>
+    </div>
+
+    <!-- Tab 3: WhatsApp directo -->
+    <div class="pay-content hidden" id="tab-whatsapp">
+      <p class="pay-instruccion">Coordina directamente con nosotros por WhatsApp y te confirmamos la reserva al instante:</p>
+      <div class="bank-cards">
+        <div class="bank-row"><span class="bank-lbl">Número</span><strong>+56 9 7251 0354</strong></div>
+        <div class="bank-row"><span class="bank-lbl">Atención</span><strong>Lun–Vie 09:00–20:00</strong></div>
+        <div class="bank-row"><span class="bank-lbl">Respuesta</span><strong>Menos de 30 min en horario hábil</strong></div>
+      </div>
+      <p class="pay-nota">💬 Tu mensaje llegará con todos los datos de la reserva pre-cargados.</p>
+      <a id="wa-directo" href="#" target="_blank" rel="noopener" class="btn btn-wa">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.535a.75.75 0 0 0 .908.908l5.683-1.475A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.524-5.21-1.434l-.374-.22-3.376.876.893-3.263-.242-.388A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Escribir por WhatsApp ahora
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECCIÓN 6: ENCUÉNTRANOS + FORMULARIO
+══════════════════════════════════════════ -->
+<section id="contacto" class="contacto">
+  <div class="wrap">
+
+    <p class="con-ey">Conexión Magallanes</p>
+    <h2 class="con-title">Encuéntranos</h2>
+
+    <div class="con-grid">
+
+      <!-- Columna izquierda: info + mapa -->
+      <div class="con-left">
+
+        <div class="con-photo">
+          <div class="con-photo-img">
+            <img src="assets/images/comunidad.jpg" alt="Comunidad Japo Bulder"/>
+          </div>
+          <div class="con-photo-cap">
+            <b>Nuestra Comunidad</b>
+            <span>Punta Arenas · Patagonia</span>
+          </div>
+        </div>
+
+        <div class="con-cards">
+          <div class="c-card">
+            <div class="c-icon">📍</div>
+            <div class="c-lbl">Ubicación</div>
+            <div class="c-val">
+              <a href="https://www.google.com/maps/search/Maipu+1039+Punta+Arenas+Chile" target="_blank" rel="noopener">
+                Maipú 1039, Punta Arenas<br>Magallanes, Chile
+              </a>
+            </div>
+          </div>
+          <div class="c-card">
+            <div class="c-icon">🕐</div>
+            <div class="c-lbl">Horarios</div>
+            <div class="c-val">Lun – Vie: 08:00 – 22:00<br>Sáb – Dom: 10:00 – 20:00</div>
+          </div>
+          <div class="c-card">
+            <div class="c-icon c-icon-wa">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.535a.75.75 0 0 0 .908.908l5.683-1.475A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.524-5.21-1.434l-.374-.22-3.376.876.893-3.263-.242-.388A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+              WhatsApp
+            </div>
+            <div class="c-lbl">Contáctanos</div>
+            <div class="c-val">
+              <a href="https://wa.me/56972510354" target="_blank" rel="noopener">+56 9 7251 0354</a>
+            </div>
+          </div>
+          <div class="c-card">
+            <div class="c-icon">📷</div>
+            <div class="c-lbl">Instagram</div>
+            <div class="c-val">
+              <a href="https://instagram.com/japo_boulder" target="_blank" rel="noopener">@japo_boulder</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Japo Bulder — Maipú 1039, Punta Arenas"
+            src="https://maps.google.com/maps?q=Maip%C3%BA+1039%2C+Punta+Arenas%2C+Magallanes%2C+Chile&output=embed&z=16"
+            width="100%"
+            height="260"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          <a class="map-link" href="https://www.google.com/maps/search/Maipu+1039+Punta+Arenas+Chile" target="_blank" rel="noopener">
+            📍 Ver en Google Maps →
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Columna derecha: formulario de contacto -->
+      <div class="con-right">
+
+        <div class="form-card">
+          <p class="form-card-eyebrow">Escríbenos</p>
+          <h3 class="form-card-title">¿Tienes una pregunta?</h3>
+          <p class="form-card-sub">Te respondemos por correo o WhatsApp en menos de 24 horas.</p>
+
+          <form id="form-contacto" novalidate>
+
+            <div class="fc-group">
+              <label class="fc-label" for="fc-nombre">Nombre completo</label>
+              <input class="fc-input" type="text" id="fc-nombre" name="nombre" placeholder="Ej: María González" autocomplete="name" required/>
+            </div>
+
+            <div class="fc-group">
+              <label class="fc-label" for="fc-email">Correo electrónico</label>
+              <input class="fc-input" type="email" id="fc-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required/>
+            </div>
+
+            <div class="fc-group">
+              <label class="fc-label" for="fc-tel">Teléfono (opcional)</label>
+              <input class="fc-input" type="tel" id="fc-tel" name="telefono" placeholder="+56 9 XXXX XXXX" autocomplete="tel"/>
+            </div>
+
+            <div class="fc-group">
+              <label class="fc-label" for="fc-asunto">Asunto</label>
+              <select class="fc-input fc-select" id="fc-asunto" name="asunto" required>
+                <option value="" disabled selected>Selecciona un tema</option>
+                <option value="reserva">Consulta sobre reservas</option>
+                <option value="clases">Clases y programas</option>
+                <option value="kids">Sección Kids</option>
+                <option value="membresia">Membresías y tarifas</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="fc-group">
+              <label class="fc-label" for="fc-mensaje">Mensaje</label>
+              <textarea class="fc-input fc-textarea" id="fc-mensaje" name="mensaje" rows="4" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-or fc-submit" id="btn-contacto">
+              Enviar mensaje →
+            </button>
+
+            <div id="fc-estado" class="fc-estado hidden"></div>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-in">
+
+    <div class="footer-logo">
+      <img src="assets/images/logo.png" alt="Logo Japo Bulder"/>
+      <div>
+        <span class="footer-logo-name">Japo Bulder</span>
+        <span class="footer-logo-sub">Punta Arenas · Patagonia</span>
+      </div>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#reservar">Reservar</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-contact">
+      <a href="https://wa.me/56972510354" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L.057 23.535a.75.75 0 0 0 .908.908l5.683-1.475A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.524-5.21-1.434l-.374-.22-3.376.876.893-3.263-.242-.388A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        +56 9 7251 0354
+      </a>
+      <a href="mailto:jam.munoz@outlook.com">✉ jam.munoz@outlook.com</a>
+      <a href="https://instagram.com/japo_boulder" target="_blank" rel="noopener">📷 @japo_boulder</a>
+    </div>
+
+  </div>
+
+  <!-- Créditos desarrollador -->
+  <div class="footer-dev">
+    <p>© 2024 Japo Bulder · Todos los derechos reservados</p>
+    <p>
+      Desarrollado por
+      <a href="https://github.com/rodrigomorales" target="_blank" rel="noopener">
+        Rodrigo Morales
+      </a>
+      · Full Stack Developer
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

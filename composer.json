@@ -1,0 +1,17 @@
+{
+  "name": "japobulder/sitio-web",
+  "description": "Sitio web Japo Bulder — Centro de Escalada Boulder, Punta Arenas",
+  "type": "project",
+  "require": {
+    "php": ">=7.4",
+    "transbank/transbank-sdk": "^2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "JapoBulder\\": "src/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}

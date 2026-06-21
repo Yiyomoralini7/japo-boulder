@@ -1,0 +1,558 @@
+/* =====================================================
+   RESET & BASE
+   ===================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111;--card:#1a1a1a;--card2:#161616;
+  --or:#2DD4BF;--wh:#fff;--gr:#aaa;--dim:#555;--bdr:#2a2a2a;
+  --f:'Montserrat',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--wh);font-family:var(--f);font-size:16px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* =====================================================
+   NAVBAR  — idéntica al original
+   ===================================================== */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;padding:0 36px;
+  background:rgba(10,10,10,.97);
+  border-bottom:1px solid var(--bdr);
+}
+.nav-logo{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.nav-logo img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.nav-logo-txt{line-height:1.1}
+.nav-logo-txt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.nav-logo-txt small{display:block;font-size:9.5px;color:var(--or);letter-spacing:2.5px;text-transform:uppercase;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{font-size:11.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--gr);transition:color .2s}
+.nav-links a:hover{color:var(--wh)}
+.nav-cta{background:var(--or)!important;color:var(--wh)!important;padding:9px 20px;border-radius:3px}
+.nav-cta:hover{background:#22a89a!important}
+
+/* =====================================================
+   HERO  — como el original: fondo foto, overlay izq oscuro,
+   título gigante, dos botones, thumbnail esquina
+   ===================================================== */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  padding:0 64px;padding-top:62px;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.9) 40%,rgba(0,0,0,.25) 100%);
+}
+.hero-body{position:relative;z-index:1;max-width:660px}
+.hero-eyebrow{
+  font-size:10.5px;font-weight:700;letter-spacing:4px;
+  text-transform:uppercase;color:var(--or);margin-bottom:18px;
+}
+.hero-eyebrow span{margin:0 7px;opacity:.45}
+.hero-h1{
+  font-size:clamp(80px,11vw,128px);font-weight:900;
+  line-height:.88;text-transform:uppercase;letter-spacing:-2px;
+  margin-bottom:26px;
+}
+.hero-h1 .wh{color:var(--wh);display:block}
+.hero-h1 .or{color:var(--or);display:block}
+.hero-tagline{
+  font-size:12px;font-weight:600;letter-spacing:5px;
+  text-transform:uppercase;color:var(--gr);margin-bottom:44px;
+}
+.hero-tagline span{margin:0 9px;opacity:.35}
+.hero-btns{display:flex;gap:14px}
+.btn{
+  display:inline-flex;align-items:center;
+  padding:13px 28px;font-size:11.5px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;border-radius:3px;
+  cursor:pointer;transition:all .2s;border:2px solid transparent;font-family:var(--f);
+}
+.btn-or{background:var(--or);color:var(--wh);border-color:var(--or)}
+.btn-or:hover{background:#22a89a;border-color:#22a89a}
+.btn-ghost{background:transparent;color:var(--wh);border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--wh);background:rgba(255,255,255,.07)}
+.hero-scroll{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  z-index:1;display:flex;flex-direction:column;align-items:center;
+  gap:5px;font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:#3a3a3a;
+}
+.hero-scroll::after{content:'↓';font-size:16px;color:var(--or);animation:bob 1.6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+/* thumbnail esquina inferior derecha — igual al original */
+.hero-thumb{
+  position:absolute;bottom:52px;right:52px;z-index:2;
+  width:170px;border-radius:6px;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.1);
+}
+.hero-thumb img{width:100%;height:110px;object-fit:cover}
+
+/* =====================================================
+   GALERÍA 3 COLUMNAS  — "El Muro / Climbing / Kids"
+   ===================================================== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);height:470px}
+.g-card{position:relative;overflow:hidden;cursor:pointer}
+.g-card-img{position:absolute;inset:0;transition:transform .5s}
+.g-card:hover .g-card-img{transform:scale(1.06)}
+.g-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.04) 55%);
+  transition:background .3s;
+}
+.g-card:hover .g-overlay{background:linear-gradient(to top,rgba(45,212,191,.62) 0%,rgba(0,0,0,.18) 65%)}
+.g-label{
+  position:absolute;bottom:26px;left:26px;
+  font-size:21px;font-weight:900;letter-spacing:3.5px;text-transform:uppercase;
+}
+
+/* =====================================================
+   NOSOTROS  — 2 col: foto izq + texto + stats 2×2
+   ===================================================== */
+.nosotros{padding:96px 0}
+.wrap{max-width:1260px;margin:0 auto;padding:0 48px}
+.nosotros-grid{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.nos-img-wrap{position:relative}
+.nos-img{width:100%;height:570px;border-radius:3px;overflow:hidden;position:relative}
+.nos-badge{
+  position:absolute;bottom:30px;left:-18px;
+  background:var(--or);padding:16px 26px;border-radius:3px;
+}
+.nos-badge-n{font-size:34px;font-weight:900;line-height:1}
+.nos-badge-l{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-top:2px}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.section-title{font-size:clamp(30px,3.5vw,48px);font-weight:900;text-transform:uppercase;line-height:1.04;margin-bottom:26px}
+.body-txt{font-size:14.5px;line-height:1.82;color:var(--gr);margin-bottom:14px}
+.body-txt strong{color:var(--wh);font-weight:700}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:38px;background:var(--bdr);border:1px solid var(--bdr)}
+.stat{background:var(--card);padding:22px 26px}
+.stat-n{font-size:34px;font-weight:900;line-height:1;margin-bottom:3px}
+.stat-l{font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gr)}
+
+/* =====================================================
+   FEATURES  — bloque naranja 53°S + 2 oscuros + galería 3
+   ===================================================== */
+.features{background:var(--bg)}
+.feat-wrap{max-width:1260px;margin:0 auto;padding:80px 48px}
+
+/* fila top: 3 bloques */
+.feat-top{display:grid;grid-template-columns:290px 1fr 1fr;border:1px solid var(--bdr);border-bottom:none}
+.f-blk{padding:46px 38px;border-right:1px solid var(--bdr)}
+.f-blk:last-child{border-right:none}
+.f-blk-or{background:var(--or)}
+.f-blk-dk{background:var(--card2)}
+.f-num{font-size:50px;font-weight:900;line-height:1;margin-bottom:5px}
+.f-blk-dk .f-num{font-size:38px}
+.f-lbl{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.85}
+
+/* galería 3 imágenes horizontales */
+.feat-gallery{display:grid;grid-template-columns:repeat(3,1fr);height:250px;border:1px solid var(--bdr)}
+.feat-gi{overflow:hidden;border-right:1px solid var(--bdr);position:relative}
+.feat-gi:last-child{border-right:none}
+.feat-gi img{transition:transform .45s,filter .3s;filter:brightness(.72)}
+.feat-gi:hover img{transform:scale(1.05);filter:brightness(.9)}
+
+/* =====================================================
+   RESERVAS  — calendario interactivo
+   ===================================================== */
+.reservas{background:#0d0d0d;padding:96px 0}
+.res-wrap{max-width:980px;margin:0 auto;padding:0 40px}
+.res-eyebrow{text-align:center;font-size:10.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.res-title{font-size:clamp(38px,6vw,66px);font-weight:900;text-transform:uppercase;text-align:center;line-height:.95;margin-bottom:10px}
+.res-sub{text-align:center;color:var(--gr);font-size:14px;margin-bottom:52px}
+.cal{background:var(--card);border:1px solid var(--bdr);border-radius:5px;padding:38px}
+.cal-sec{font-size:9.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.cal-sec::before{content:'';width:13px;height:13px;border:1.5px solid var(--or);border-radius:50%;flex-shrink:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:30px}
+.day{background:var(--bg);border:1px solid var(--bdr);border-radius:3px;padding:13px 6px;text-align:center;cursor:pointer;transition:all .15s;color:var(--wh);font-family:var(--f)}
+.day:hover{border-color:var(--or);background:rgba(45,212,191,.08)}
+.day.on{background:var(--or);border-color:var(--or)}
+.day-name{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gr);display:block;margin-bottom:5px}
+.day.on .day-name{color:rgba(255,255,255,.75)}
+.day-num{font-size:25px;font-weight:900;display:block;line-height:1}
+.sep{height:1px;background:var(--bdr);margin:0 0 26px}
+.time-sec{font-size:9.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.times{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:34px}
+.ts{background:var(--bg);border:1px solid var(--bdr);border-radius:3px;padding:11px 18px;font-size:13px;font-weight:600;color:var(--gr);cursor:pointer;transition:all .15s;font-family:var(--f)}
+.ts:hover{border-color:var(--or);color:var(--wh)}
+.ts.on{background:var(--or);border-color:var(--or);color:var(--wh)}
+.cal-cta{text-align:center}
+
+/* =====================================================
+   CONTACTO  — "ENCUÉNTRANOS"
+   ===================================================== */
+.contacto{padding:96px 0}
+.con-ey{font-size:10.5px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.con-title{font-size:clamp(52px,8vw,98px);font-weight:900;text-transform:uppercase;line-height:.88;margin-bottom:46px}
+.con-grid{display:grid;grid-template-columns:400px 1fr;gap:44px;align-items:start}
+.con-photo{position:relative;border-radius:3px;overflow:hidden}
+.con-photo-img{width:100%;height:370px;position:relative}
+.con-photo-cap{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(0,0,0,.88),transparent);
+  padding:28px 20px 18px;
+}
+.con-photo-cap b{display:block;font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.con-photo-cap span{font-size:10px;color:var(--or);letter-spacing:2.5px;text-transform:uppercase}
+.con-cards{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);border:1px solid var(--bdr)}
+.c-card{background:var(--card2);padding:30px 26px}
+.c-icon{font-size:19px;color:var(--or);margin-bottom:10px}
+.c-lbl{font-size:9.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.c-val{font-size:14.5px;font-weight:600;color:var(--wh);line-height:1.55}
+.c-val a{color:var(--wh);transition:color .2s}
+.c-val a:hover{color:var(--or)}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer{background:#090909;border-top:1px solid var(--bdr);padding:36px 48px}
+.footer-in{max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:9px}
+.footer-logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.footer-logo span{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.footer-copy{font-size:11.5px;color:#3a3a3a}
+.footer-links{display:flex;gap:26px;list-style:none}
+.footer-links a{font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#3a3a3a;transition:color .2s}
+.footer-links a:hover{color:var(--or)}
+.footer-contact{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}
+.footer-contact a{font-size:11px;font-weight:600;letter-spacing:1px;color:#555;transition:color .2s;display:flex;align-items:center;gap:5px}
+.footer-contact a:hover{color:var(--or)}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media(max-width:1024px){
+  .nosotros-grid,.con-grid{grid-template-columns:1fr;gap:40px}
+  .nos-img{height:320px}
+  .con-photo-img{height:300px}
+  .nos-badge{left:14px}
+  .feat-top{grid-template-columns:1fr 1fr}
+  .f-blk-or{grid-column:span 2}
+}
+@media(max-width:768px){
+  .nav{padding:0 18px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:80px 20px 60px}
+  .hero-thumb{display:none}
+  .gallery{grid-template-columns:1fr;height:auto}
+  .g-card{height:230px}
+  .wrap,.feat-wrap,.res-wrap{padding:0 20px}
+  .nosotros,.contacto{padding:60px 0}
+  .feat-wrap{padding:60px 20px}
+  .feat-top{grid-template-columns:1fr}
+  .f-blk-or{grid-column:1}
+  .feat-gallery{grid-template-columns:1fr;height:auto}
+  .feat-gi{height:170px;border-right:none;border-bottom:1px solid var(--bdr)}
+  .days{grid-template-columns:repeat(4,1fr)}
+  .con-cards{grid-template-columns:1fr}
+  .footer-in{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center;flex-wrap:wrap}
+}
+
+/* ── BOOKING SYSTEM ───────────────────────────────── */
+.cal-step{
+  font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gr);margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.step-num{
+  width:22px;height:22px;border-radius:50%;background:var(--or);
+  color:var(--wh);font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sessions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:32px}
+@media(max-width:900px){.sessions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.sessions{grid-template-columns:1fr 1fr}}
+.session-card{
+  background:var(--bg);border:1px solid var(--bdr);border-radius:4px;
+  padding:16px 14px;cursor:pointer;transition:all .18s;
+}
+.session-card:hover{border-color:var(--or);background:rgba(45,212,191,.07)}
+.session-card.on{border-color:var(--or);background:rgba(45,212,191,.14);box-shadow:0 0 0 1px var(--or)}
+.session-time{font-size:15px;font-weight:900;color:var(--wh);margin-bottom:3px}
+.session-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gr);margin-bottom:8px}
+.session-price{font-size:13px;font-weight:700;color:var(--or);margin-bottom:6px}
+.session-spots{font-size:10px;color:#3a9a3a;display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3a9a3a;display:inline-block}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gr)}
+.form-input{
+  background:var(--bg);border:1px solid var(--bdr);border-radius:4px;
+  padding:12px 14px;font-size:14px;color:var(--wh);font-family:var(--f);
+  outline:none;transition:border-color .15s;
+}
+.form-input:focus{border-color:var(--or)}
+.form-input::placeholder{color:var(--dim)}
+
+.resumen{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.25);border-radius:4px;padding:20px 24px;margin-bottom:28px}
+.resumen-titulo{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.resumen-body{display:flex;flex-direction:column;gap:8px}
+.resumen-row{display:flex;justify-content:space-between;font-size:14px;color:var(--gr)}
+.resumen-row strong{color:var(--wh);font-weight:700}
+.resumen-row.total{border-top:1px solid rgba(45,212,191,.2);padding-top:10px;margin-top:4px}
+.resumen-row.total span,.resumen-row.total strong{font-size:16px;font-weight:900;color:var(--wh)}
+.resumen-row.total strong{color:var(--or)}
+.hidden{display:none!important}
+
+/* ── MODAL DE PAGO ────────────────────────────────── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.82);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  backdrop-filter:blur(4px);
+  animation:fadeIn .2s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:#1a1a1a;border:1px solid var(--bdr);border-radius:8px;
+  padding:36px;width:100%;max-width:520px;position:relative;
+  max-height:90vh;overflow-y:auto;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{
+  position:absolute;top:16px;right:16px;background:none;border:none;
+  color:var(--gr);font-size:18px;cursor:pointer;transition:color .2s;font-family:var(--f);
+}
+.modal-close:hover{color:var(--wh)}
+.modal-header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.modal-icon{font-size:32px}
+.modal-title{font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+.modal-sub{font-size:12px;color:var(--gr);margin-top:3px}
+.modal-total-box{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3);
+  border-radius:4px;padding:14px 18px;margin-bottom:24px;
+}
+.modal-total-box span{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gr)}
+.modal-total-box strong{font-size:24px;font-weight:900;color:var(--or)}
+
+.pay-tabs{display:flex;gap:0;border:1px solid var(--bdr);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.pay-tab{
+  flex:1;padding:11px;font-size:11.5px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;background:var(--bg);border:none;color:var(--gr);
+  cursor:pointer;font-family:var(--f);transition:all .15s;border-right:1px solid var(--bdr);
+}
+.pay-tab:last-child{border-right:none}
+.pay-tab.on{background:var(--or);color:var(--wh)}
+
+.pay-instruccion{font-size:13.5px;color:var(--gr);line-height:1.7;margin-bottom:18px}
+.bank-cards{background:var(--bg);border:1px solid var(--bdr);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bank-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--bdr)}
+.bank-row:last-child{border-bottom:none}
+.bank-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.bank-row strong{font-size:14px;font-weight:700;color:var(--wh)}
+.pay-nota{font-size:12px;color:var(--dim);line-height:1.6;margin-bottom:20px}
+.btn-wa{
+  background:#25D366;border-color:#25D366;color:var(--wh);
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:14px;border-radius:4px;transition:background .2s;
+}
+.btn-wa:hover{background:#1ebc5a}
+
+/* ── MAPA ─────────────────────────────────────────── */
+.map-wrap{margin-top:20px;border-radius:4px;overflow:hidden;border:1px solid var(--bdr)}
+.map-link{
+  display:block;text-align:center;padding:11px;
+  background:var(--card2);font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gr);
+  transition:color .2s;border-top:1px solid var(--bdr);
+}
+.map-link:hover{color:var(--or)}
+
+/* ── WEBPAY & EXTRAS ──────────────────────────────── */
+.copy-tip{
+  font-size:12px;color:var(--dim);background:rgba(255,255,255,.04);
+  border:1px solid var(--bdr);border-radius:4px;padding:10px 14px;
+  margin-bottom:16px;line-height:1.6;
+}
+.copy-tip span{color:var(--or);font-weight:700}
+.webpay-box{
+  background:var(--bg);border:1px solid var(--bdr);border-radius:6px;
+  padding:20px;margin-bottom:18px;display:flex;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.webpay-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.webpay-secure{font-size:11px;color:#3a9a3a;font-weight:600}
+.webpay-cards{display:flex;gap:8px;align-items:center}
+.card-badge{
+  font-size:10px;font-weight:800;padding:4px 8px;border-radius:3px;letter-spacing:.5px;
+}
+.visa{background:#1a1f71;color:#fff}
+.master{background:#eb001b;color:#fff}
+.redcompra{background:#00a650;color:#fff}
+.webpay-aviso{
+  background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.25);
+  border-radius:4px;padding:16px 18px;font-size:13px;color:var(--gr);
+  line-height:1.7;margin-bottom:18px;
+}
+.webpay-aviso strong{color:var(--wh)}
+.webpay-aviso a{color:var(--or);text-decoration:underline}
+.webpay-steps{padding-left:18px;margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.webpay-steps li{font-size:12.5px}
+
+/* ── WEBPAY BOTÓN FUNCIONAL ───────────────────────── */
+.webpay-monto-box{
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(0,45,98,.15);border:1px solid rgba(0,45,98,.3);
+  border-radius:4px;padding:12px 18px;margin-bottom:16px;
+}
+.webpay-monto-box span{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gr)}
+.webpay-monto-box strong{font-size:22px;font-weight:900;color:#fff}
+.btn-webpay-pagar{
+  width:100%;background:#E8001C;color:#fff;border:none;border-radius:6px;
+  padding:16px 24px;font-size:14px;font-weight:700;letter-spacing:1px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--f);transition:background .2s;margin-bottom:4px;
+}
+.btn-webpay-pagar:hover{background:#c0001a}
+.btn-webpay-pagar:disabled{background:#444;cursor:not-allowed;opacity:.7}
+.webpay-estado{
+  margin-top:14px;padding:13px 16px;border-radius:4px;font-size:13px;
+  font-weight:600;text-align:center;
+}
+.webpay-estado.cargando{background:rgba(255,193,7,.1);border:1px solid rgba(255,193,7,.3);color:#ffc107}
+.webpay-estado.error{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.3);color:#e74c3c}
+.webpay-estado.ok{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.3);color:#25D366}
+
+/* ── NOTIFICACIÓN PAGO EXITOSO ────────────────────── */
+.pago-exitoso{
+  position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.9);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.pago-exitoso-box{
+  background:#1a1a1a;border:1px solid #25D366;border-radius:8px;
+  padding:40px;max-width:460px;width:100%;text-align:center;
+}
+.pago-check{font-size:56px;margin-bottom:16px}
+.pago-titulo{font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;color:#25D366}
+.pago-detalle{font-size:13px;color:var(--gr);line-height:1.7;margin-bottom:24px}
+.pago-codigo{background:#111;border:1px solid #2a2a2a;border-radius:4px;padding:12px;font-family:monospace;font-size:13px;color:#aaa;margin-bottom:20px}
+
+/* =====================================================
+   CONTACTO — layout 2 columnas
+   ===================================================== */
+.con-grid    { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.con-left    { display: flex; flex-direction: column; gap: 20px; }
+.con-right   { position: sticky; top: 80px; }
+
+.con-photo        { position: relative; border-radius: 4px; overflow: hidden; }
+.con-photo-img    { width: 100%; height: 280px; position: relative; }
+.con-photo-cap    {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.88), transparent);
+  padding: 28px 20px 16px;
+}
+.con-photo-cap b    { display: block; font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.con-photo-cap span { font-size: 10px; color: var(--or); letter-spacing: 2.5px; text-transform: uppercase; }
+
+.c-icon-wa { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #25D366; font-weight: 700; }
+
+/* Mapa */
+.map-wrap           { border-radius: 4px; overflow: hidden; border: 1px solid var(--bdr); }
+.map-wrap iframe    { display: block; width: 100%; border: 0; filter: grayscale(20%); }
+.map-link           {
+  display: block; text-align: center; padding: 10px;
+  background: var(--card2); font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--gr);
+  border-top: 1px solid var(--bdr); transition: color .2s;
+}
+.map-link:hover { color: var(--or); }
+
+/* =====================================================
+   FORMULARIO DE CONTACTO
+   ===================================================== */
+.form-card           { background: var(--card); border: 1px solid var(--bdr); border-radius: 6px; padding: 36px; }
+.form-card-eyebrow   { font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--or); margin-bottom: 8px; }
+.form-card-title     { font-size: 26px; font-weight: 900; text-transform: uppercase; line-height: 1.05; margin-bottom: 8px; }
+.form-card-sub       { font-size: 13px; color: var(--gr); line-height: 1.6; margin-bottom: 28px; }
+
+.fc-group  { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.fc-label  { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gr); }
+
+.fc-input {
+  background: var(--bg);
+  border: 1px solid var(--bdr);
+  border-radius: 4px;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--wh);
+  font-family: var(--f);
+  outline: none;
+  transition: border-color .15s;
+  width: 100%;
+}
+.fc-input:focus       { border-color: var(--or); }
+.fc-input::placeholder { color: var(--dim); }
+.fc-input.error       { border-color: #e74c3c; }
+
+.fc-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.fc-select option      { background: var(--card); color: var(--wh); }
+
+.fc-textarea  { resize: vertical; min-height: 110px; }
+.fc-submit    { width: 100%; justify-content: center; margin-top: 4px; font-size: 13px; padding: 14px; }
+
+.fc-estado         { margin-top: 14px; padding: 12px 16px; border-radius: 4px; font-size: 13px; font-weight: 600; text-align: center; }
+.fc-estado.ok      { background: rgba(37,211,102,.1);  border: 1px solid rgba(37,211,102,.3);  color: #25D366; }
+.fc-estado.error   { background: rgba(231,76,60,.1);   border: 1px solid rgba(231,76,60,.3);   color: #e74c3c; }
+.fc-estado.cargando{ background: rgba(255,193,7,.1);   border: 1px solid rgba(255,193,7,.3);   color: #ffc107; }
+
+/* =====================================================
+   FOOTER — rediseñado
+   ===================================================== */
+.footer       { background: #090909; border-top: 1px solid var(--bdr); }
+.footer-in    {
+  max-width: 1260px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+  padding: 36px 48px;
+  border-bottom: 1px solid var(--bdr);
+}
+
+.footer-logo      { display: flex; align-items: center; gap: 10px; }
+.footer-logo img  { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.footer-logo-name { display: block; font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.footer-logo-sub  { display: block; font-size: 10px; color: var(--or); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+.footer-links     { display: flex; gap: 28px; list-style: none; }
+.footer-links a   { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #555; transition: color .2s; }
+.footer-links a:hover { color: var(--or); }
+
+.footer-contact      { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.footer-contact a    { font-size: 11px; font-weight: 600; color: #555; transition: color .2s; display: flex; align-items: center; gap: 5px; }
+.footer-contact a:hover { color: var(--or); }
+
+/* Créditos desarrollador */
+.footer-dev {
+  max-width: 1260px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+  padding: 18px 48px;
+}
+.footer-dev p        { font-size: 11px; color: #333; }
+.footer-dev a        { color: var(--or); font-weight: 700; transition: color .2s; }
+.footer-dev a:hover  { color: #fff; }
+
+/* =====================================================
+   RESPONSIVE — contacto + footer
+   ===================================================== */
+@media (max-width: 900px) {
+  .con-grid  { grid-template-columns: 1fr; }
+  .con-right { position: static; }
+}
+
+@media (max-width: 768px) {
+  .footer-in  { flex-direction: column; text-align: center; padding: 28px 20px; }
+  .footer-dev { flex-direction: column; text-align: center; padding: 14px 20px; }
+  .footer-links, .footer-contact { justify-content: center; flex-wrap: wrap; }
+}
+
+.pay-nota--center { text-align: center; margin-top: 12px; }
